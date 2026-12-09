@@ -1,0 +1,27 @@
+title: huangguiyang 的博客
+author: huangguiyang
+description: 技术笔记与日常记录
+lang: zh-CN
+url: https://huangguiyang.github.io
+baseurl: ""
+timezone: Asia/Shanghai
+permalink: /posts/:year/:month/:day/:title/
+
+plugins:
+  - jekyll-titles-from-headings
+
+titles_from_headings:
+  collections: true
+  strip_title: true
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md

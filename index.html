@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<header class="intro">
+  <h1>博客</h1>
+  <p>{{ site.description | escape }}</p>
+</header>
+
+<section class="archive" aria-labelledby="archive-heading">
+  <h2 id="archive-heading">所有文章</h2>
+  {% if site.posts.size > 0 %}
+  <ul class="post-list" role="list">
+    {% for post in site.posts %}
+    {% assign summary = post.excerpt | strip_html | normalize_whitespace | truncate: 110 %}
+    <li>
+      <article class="post-preview">
+        <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+        <div>
+          <h3><a href="{{ post.url | relative_url | escape }}">{{ post.title | escape_once }}</a></h3>
+          {% if summary != empty %}<p>{{ summary | escape_once }}</p>{% endif %}
+        </div>
+      </article>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">暂无文章。</p>
+  {% endif %}
+</section>

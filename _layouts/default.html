@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ site.lang | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape_once }} · {% endif %}{{ site.title | escape }}</title>
+  {% assign description = page.excerpt | strip_html | normalize_whitespace | truncate: 150 %}
+  <meta name="description" content="{{ description | default: site.description | escape_once }}">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/blog.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <nav class="shell site-nav" aria-label="主导航">
+      <a class="site-name" href="{{ '/' | relative_url }}">
+        <span class="site-mark" aria-hidden="true"></span>
+        {{ site.author | escape }}
+      </a>
+      <a class="github-link" href="https://github.com/huangguiyang">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="shell" id="main">
+    {{ content }}
+  </main>
+</body>
+</html>
