@@ -162,7 +162,8 @@ time { color: var(--muted); font: .8125rem / 1.6 var(--mono); }
 .post-body :not(pre) > code { background: var(--surface); border-radius: .25rem; padding: .12em .32em; }
 
 .post-body pre {
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   padding: 1rem 1.25rem;
   border: 1px solid var(--line);
   border-radius: .35rem;
@@ -171,14 +172,15 @@ time { color: var(--muted); font: .8125rem / 1.6 var(--mono); }
 }
 
 .post-body table {
-  display: block;
   max-width: 100%;
-  overflow-x: auto;
   border-collapse: collapse;
   margin-block: 1.25rem;
 }
 
-.post-body :is(th, td) { padding: .45rem .8rem; border: 1px solid var(--line); }
+.post-body :is(th, td) {
+  padding: .45rem clamp(.3rem, 1.6vw, .8rem);
+  border: 1px solid var(--line);
+}
 .post-body th { background: var(--surface); }
 
 @media (max-width: 36rem) {
