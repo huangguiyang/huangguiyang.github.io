@@ -211,9 +211,8 @@ time { color: var(--muted); font: .8125rem / 1.6 var(--mono); }
 .post-body .report-dates :is(th, td):first-child { white-space: nowrap; }
 
 @media (max-width: 42rem) {
-  .intro { grid-template-columns: 1fr; gap: 1.5rem; }
-  .book-grid { width: min(100%, 23rem); }
-  .book-grid li:nth-child(n + 6) { display: none; }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .book-grid { width: 100%; max-width: 23rem; }
 }
 
 @media (max-width: 36rem) {
