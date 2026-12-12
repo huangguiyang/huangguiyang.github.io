@@ -208,6 +208,7 @@ time { color: var(--muted); font: .8125rem / 1.6 var(--mono); }
   border: 1px solid var(--line);
 }
 .post-body th { background: var(--surface); }
+.post-body .report-dates :is(th, td):first-child { white-space: nowrap; }
 
 @media (max-width: 42rem) {
   .intro { grid-template-columns: 1fr; gap: 1.5rem; }
