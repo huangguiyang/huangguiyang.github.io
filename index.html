@@ -1,9 +1,52 @@
 ---
 layout: default
+books:
+  - title: 卡拉马佐夫兄弟
+    cover: karamazov
+    post: _posts/2026-12-10-卡拉马佐夫兄弟.md
+  - title: 呼啸山庄
+    cover: wuthering-heights
+    post: _posts/2013-12-28-呼啸山庄.md
+  - title: 百年孤独
+    cover: one-hundred-years-of-solitude
+    post: _posts/2017-10-02-百年孤独.md
+  - title: 战争与和平
+    cover: war-and-peace
+    post: _posts/2020-09-01-战争与和平.md
+  - title: 献给阿尔吉侬的花束
+    cover: flowers-for-algernon
+    post: _posts/2026-12-12-献给阿尔吉侬的花束.md
+  - title: 传奇（收录《金锁记》）
+    cover: chuanqi
+    post: _posts/2026-10-28-张爱玲《金锁记》.md
+  - title: 包法利夫人
+    cover: madame-bovary
+    post: _posts/2026-11-05-包法利夫人.md
+  - title: 白夜行
+    cover: journey-under-the-midnight-sun
+    post: _posts/2012-12-16-白夜行.md
+  - title: 罪与罚
+    cover: crime-and-punishment
+    post: _posts/2026-11-11-罪与罚.md
+  - title: 恶意
+    cover: malice
+    post: _posts/2013-11-17-恶意.md
 ---
 <header class="intro">
-  <h1 lang="en">BLOG</h1>
-  <p lang="la">Beatitudo non est virtutis praemium, sed ipsa virtus.</p>
+  <div>
+    <h1 lang="en">BLOG</h1>
+    <p lang="la">Beatitudo non est virtutis praemium, sed ipsa virtus.</p>
+  </div>
+  <ul class="book-grid" aria-label="名著封面" role="list">
+    {% for book in page.books %}
+    {% assign review = site.posts | where: 'path', book.post | first %}
+    <li>
+      {% if review %}<a href="{{ review.url | relative_url | escape }}">{% endif %}
+      <img src="{{ book.cover | prepend: '/assets/covers/' | append: '.jpg' | relative_url | escape }}" alt="{{ book.title | escape }}">
+      {% if review %}</a>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
 </header>
 
 <section class="archive" aria-labelledby="archive-heading">

@@ -80,7 +80,13 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 
 .github-link span { margin-inline-start: .25em; color: var(--accent); }
 
-.intro { padding-block: clamp(4rem, 11vw, 7.5rem) clamp(3rem, 8vw, 5rem); }
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: center;
+  gap: 2rem;
+  padding-block: clamp(3.5rem, 9vw, 6rem) clamp(2.5rem, 6.5vw, 4rem);
+}
 
 .intro h1,
 .post-header h1 {
@@ -93,6 +99,26 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 
 .intro h1 { font-size: clamp(3.5rem, 9vw, 6.25rem); }
 .intro p { margin: 1.25rem 0 0; color: var(--muted); font-size: 1.125rem; }
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-grid a { display: block; outline-offset: 1px; }
+.book-grid a:hover { box-shadow: 0 0 0 1px var(--accent); }
+
+.book-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  object-fit: contain;
+  background: var(--surface);
+}
 
 .archive { padding-block-end: 5rem; }
 .archive h2 {
@@ -182,6 +208,12 @@ time { color: var(--muted); font: .8125rem / 1.6 var(--mono); }
   border: 1px solid var(--line);
 }
 .post-body th { background: var(--surface); }
+
+@media (max-width: 42rem) {
+  .intro { grid-template-columns: 1fr; gap: 1.5rem; }
+  .book-grid { width: min(100%, 23rem); }
+  .book-grid li:nth-child(n + 6) { display: none; }
+}
 
 @media (max-width: 36rem) {
   .post-preview { grid-template-columns: 1fr; gap: .375rem; }
